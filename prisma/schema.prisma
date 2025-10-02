@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model brands {
+   id Int @id @default(autoincrement())
+   name String
+   cars cars[]
+}
+
+model cars{
+  id Int @id @default(autoincrement())
+  model String
+  plate String
+  release_date DateTime @default(now())
+  is_available Boolean @default(true)
+  brand_id Int
+  brand brands @relation(fields: [brand_id],references: [id])
+}
+
+// MODELOS DE AUTENTICACION
+model estado{
+  id Int @id @default(autoincrement())
+  estado String
+  usuarios usuarios[]
+}
+
+model usuarios{
+   id Int @id @default(autoincrement())
+   username String @unique
+   email String @unique
+   password String
+   estado_id Int
+   estado estado @relation(fields: [estado_id] , references: [id])
+}
+
